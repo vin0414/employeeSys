@@ -7,11 +7,56 @@
             <div class="row align-items-center">
               <div class="col">
                 <h2 class="page-title">
-                  Dashboard
+                  <%= title %>
                 </h2>
+              </div>
+            </div>
+          </div>
+          <div class="page-body">
+            <div class="container-xl">
+              <div class="card mb-3">
+                <div class="card-body">
+                  <h3>Welcome to the Dashboard</h3>
+                  <p>This is your main dashboard where you can find an overview of your application.</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-selectable">
+                      <thead>
+                        <th>Fullname</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                      </thead>
+                      <tbody>
+                        <% if (users && users.length> 0) { %>
+                          <% users.forEach(function(user) { %>
+                            <tr>
+                              <td>
+                                <%= user.fullname %>
+                              </td>
+                              <td>
+                                <%= user.email %>
+                              </td>
+                              <td>
+                                <a href="/profile/<%= user.token %>" class="btn btn-primary btn-sm">View
+                                  Profile</a>
+                              </td>
+                            </tr>
+                            <% }); %>
+                              <% } else { %>
+                                <tr>
+                                  <td colspan="2">No users found.</td>
+                                </tr>
+                                <% } %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-</div>
+      <%- include('../partials/script') %>

@@ -23,6 +23,7 @@ module.exports.routes = {
   'POST /login': 'AuthController.login',
   'GET /logout': 'AuthController.logout',
   'GET /dashboard': 'HomeController.showDashboard',
+  'GET /profile/:id': 'HomeController.viewProfile',
 
   /***************************************************************************
   *                                                                          *

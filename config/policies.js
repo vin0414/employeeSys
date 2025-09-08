@@ -19,8 +19,9 @@ module.exports.policies = {
 
   // '*': true,
   HomeController: {
-    homepage: ['alreadyLoggedIn', 'redirectIfAuthenticated'],
-    showDashboard: ['isLoggedIn', 'noCache']
+    homepage: ['redirectIfAuthenticated'],
+    showDashboard: ['isLoggedIn', 'noCache'],
+    viewProfile: ['isLoggedIn', 'noCache']
   },
   AuthController: {
     logout: 'isLoggedIn'

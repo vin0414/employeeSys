@@ -16,9 +16,32 @@ module.exports = {
     if (!req.session.userId) {
       return res.redirect('/');
     }
-    return res.view('pages/dashboard', {
-      title: 'Welcome',
-    });
+    try {
+      const users = await Accounts.find();
+      return res.view('pages/dashboard', {
+        title: 'Welcome', users: users
+      });
+    }
+    catch (err) {
+      return res.serverError(err);
+    }
+  },
+  viewProfile: async function (req, res) {
+    if (!req.session.userId) {
+      return res.redirect('/');
+    }
+    try {
+      const token = req.params.id;
+      const user = await Accounts.findOne({ token: token });
+      if (!user) {
+        return res.notFound('User not found');
+      }
+      return res.view('pages/profile', {
+        title: 'Profile', user: user
+      });
+    } catch (err) {
+      return res.serverError(err);
+    }
   }
 };
 
